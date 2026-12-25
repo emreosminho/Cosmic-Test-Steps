@@ -1,0 +1,14 @@
+.local-chatgpt/
+node_modules/
+.DS_Store
+*.log
+.cursor/
+
+# Local test notes and documents stay on this machine
+/*.md
+!/README.md
+/*.docx
+.playwright-mcp/
+
+# Developer tests are kept locally; the repository ships only the extension
+/tests/

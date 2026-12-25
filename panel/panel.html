@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Test Steps</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+
+  <!-- ─── Header & toolbar ─────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+      </svg>
+      <span class="title-text" id="test-title-text">QA Test Steps</span>
+      <button class="btn-edit-title" id="btn-edit-title" title="Test adını düzenle" aria-label="Test adını düzenle" type="button">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+      </button>
+      <span class="step-count-badge" id="step-count-badge">0</span>
+    </div>
+
+    <div class="header-status" id="status-text">Görüntü alın veya kısayolları kullanın.</div>
+
+    <div class="toolbar">
+      <button class="btn btn-capture" id="btn-capture" title="Tam ekran (Cmd+Shift+S) veya alan seç (Cmd+Shift+X)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        Görüntü al
+      </button>
+
+      <button class="btn btn-comment" id="btn-comment" title="Test sonuçlarını Jira'ya yorum olarak gönder" type="button">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 01-8 8H7l-5 3V7a5 5 0 015-5h9a5 5 0 015 5z"/></svg>
+        Yorum yaz
+      </button>
+
+      <details class="toolbar-more" id="toolbar-more"><summary>Diğer</summary><div class="toolbar-more-menu">
+      <button class="btn btn-finish" id="btn-finish" title="Rapor indir">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        İndir
+      </button>
+
+      <button class="btn btn-clear btn-danger" id="btn-clear" title="Açık testin adımlarını, görüntülerini ve senaryolarını sil; test listede kalır">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/>
+        </svg>
+        Test içeriğini temizle
+      </button>
+      <button class="btn btn-danger" id="saved-test-delete" type="button" title="Açık testi listeden tamamen sil">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        Testi sil
+      </button>
+      <dl class="shortcut-help" aria-label="Kısayollar">
+        <div><dt>Tam ekran görüntüsü</dt><dd id="shortcut-visible">Ctrl+Shift+S</dd></div>
+        <div><dt>Alan görüntüsü</dt><dd id="shortcut-region">Ctrl+Shift+X</dd></div>
+        <div><dt>Video başlat / durdur</dt><dd id="shortcut-video">Ctrl+Shift+9</dd></div>
+      </dl>
+      </div></details>
+    </div>
+  </header>
+
+  <div class="saved-tests" aria-label="Kayıtlı testler">
+    <label for="saved-test-select">Testler <span id="saved-test-count">1/2</span></label>
+    <select id="saved-test-select" aria-label="Açık testi seç"></select>
+    <button class="btn" id="saved-test-new" type="button">+ Yeni test</button>
+  </div>
+
+  <div class="video-toolbar" hidden><label for="video-mode">Video kayıt alanı</label><select id="video-mode"><option value="screen">Tam ekran (URL dahil)</option><option value="region">Seçili alan</option></select><button class="btn video-record-button" id="btn-video" type="button" title="Video kaydet (Mac: Cmd+Shift+9)">● Video kaydet</button></div>
+
+  <div class="scenario-navigation" id="scenario-navigation" role="group" aria-label="Senaryo seçimi" hidden>
+    <button class="btn" id="scenario-previous" type="button" title="Önceki senaryo" aria-label="Önceki senaryo">←</button>
+    <select id="scenario-picker" aria-label="Senaryo seç" title="Görüntülenen ve görsel eklenecek senaryo"></select>
+    <button class="btn" id="scenario-next" type="button" title="Sonraki senaryo" aria-label="Sonraki senaryo">→</button>
+  </div>
+  <nav class="workspace-tabs" aria-label="Test çalışma alanı">
+    <button id="tab-evidence" type="button" aria-pressed="true">Ekran görüntüleri</button>
+    <button id="tab-scenarios" type="button" aria-pressed="false">Senaryolar</button>
+  </nav>
+  <section class="scenario-workspace" id="scenario-workspace" hidden aria-label="Test senaryoları">
+    <div class="scenario-toolbar">
+      <button class="btn btn-capture" id="btn-import-scenarios" type="button" disabled>MD içeri aktar</button>
+      <button class="btn" id="btn-scenario-template" type="button">Şablon indir</button>
+      <button class="btn" id="btn-add-scenario" type="button" disabled>+ Senaryo</button>
+    </div>
+    <input id="scenario-import-file" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden aria-label="Markdown senaryo dosyası" />
+    <p class="scenario-hint" id="scenario-status" role="status" aria-live="polite">Markdown içeri aktarın veya elle senaryo ekleyin.</p>
+    <details class="scenario-context">
+      <summary>Test bilgileri</summary>
+      <label for="report-environment">Ortam</label>
+      <input id="report-environment" type="text" maxlength="1000" placeholder="test.sirket.com (QA)" />
+      <label for="report-browser">Tarayıcı / Sistem</label>
+      <input id="report-browser" type="text" maxlength="1000" placeholder="Chrome / macOS" />
+      <label for="report-test-data">Test Verisi</label>
+      <input id="report-test-data" type="text" maxlength="1000" placeholder="Kullandığınız test verisinin açıklaması" />
+    </details>
+    <details class="scenario-questions" id="scenario-questions" hidden>
+      <summary id="scenario-questions-title">Netleştirilecek bilgiler</summary>
+      <div id="scenario-questions-list"></div>
+    </details>
+    <div id="scenario-list"></div>
+  </section>
+  <div class="evidence-target" id="evidence-target-wrap" hidden>
+    <button class="btn evidence-restore" id="btn-restore-evidence" type="button" title="Senaryonun test adımlarından eksik kartları getir">Adımları getir</button>
+    <details class="evidence-help">
+      <summary title="Nasıl kullanılır?" aria-label="Nasıl kullanılır?">?</summary>
+      <p class="evidence-hint">Bir adım seçip görüntü alın veya bilgisayarınızdaki fotoğrafları adımın üzerine bırakın. Buradan sildiğiniz kart, senaryonun Test adımları metnini değiştirmez.</p>
+    </details>
+  </div>
+
+  <!-- ─── Step list ─────────────────────────────────────────────────────────── -->
+  <div class="steps-wrapper" id="steps-wrapper">
+    <div class="empty-state" id="empty-state">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+      </svg>
+      <p>Henüz adım yok.<br/>Görüntü alın veya Cmd+Shift+X ile alan seçin.</p>
+    </div>
+  </div>
+
+  <dialog class="jira-dialog" id="jira-dialog" aria-labelledby="jira-dialog-title">
+    <form id="jira-form">
+      <div class="jira-dialog-header">
+        <h2 id="jira-dialog-title">Jira bağlantısı</h2>
+        <button class="btn-delete" id="jira-close" type="button" aria-label="Kapat">×</button>
+      </div>
+      <div class="jira-dialog-body">
+        <label for="jira-url">Yorumun gönderileceği Jira işi</label>
+        <input id="jira-url" type="url" required placeholder="https://sirket.atlassian.net/browse/QA-123" autocomplete="off" />
+        <p class="jira-help">Gerçekleşen sonuçları burada düzenleyebilirsiniz. Gönderdiğinizde Word raporu ve varsa videolar Jira işine eklenir; bağlantıları yorumun Kanıt bölümünde görünür.</p>
+        <p class="jira-help">Jira hesabınıza aynı tarayıcıda giriş yapın ve Jira sekmesini açık tutun.</p>
+        <a id="jira-open" target="_blank" rel="noopener noreferrer" hidden>Jira işini aç ↗</a>
+        <div class="jira-preview" id="jira-preview" hidden></div>
+        <p class="jira-feedback" id="jira-feedback" role="status" aria-live="polite"></p>
+      </div>
+      <div class="jira-dialog-actions">
+        <button class="btn" id="jira-cancel" type="button">Vazgeç</button>
+        <button class="btn btn-capture" id="jira-confirm" type="submit">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="jira-dialog" id="scenario-import-dialog" aria-labelledby="scenario-import-title">
+    <div class="jira-dialog-header">
+      <h2 id="scenario-import-title">Markdown senaryolarını içeri aktar</h2>
+      <button class="btn-delete" id="scenario-import-close" type="button" aria-label="Kapat">×</button>
+    </div>
+    <div class="jira-dialog-body">
+      <div class="jira-preview" id="scenario-import-preview"></div>
+      <p class="jira-feedback" id="scenario-import-feedback" role="status" aria-live="polite"></p>
+    </div>
+    <div class="jira-dialog-actions">
+      <button class="btn" id="scenario-import-cancel" type="button">Vazgeç</button>
+      <button class="btn btn-capture" id="scenario-import-confirm" type="button">İçeri aktar</button>
+    </div>
+  </dialog>
+
+
+  <div class="undo-stack" id="undo-stack" role="status" aria-live="polite"></div>
+
+  <script src="../video-store.js"></script>
+  <script src="../jira.js"></script>
+  <script src="../scenarios.js"></script>
+  <script src="../shared-state.js"></script>
+  <script src="../video-attachment.js"></script>
+  <script src="docx-report.js"></script>
+  <script src="image-editor.js"></script>
+  <script src="panel.js"></script>
+  <script src="scenarios-panel.js"></script>
+</body>
+</html>

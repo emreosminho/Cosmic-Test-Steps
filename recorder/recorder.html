@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ekran videosu — QA Test Steps</title><link rel="stylesheet" href="recorder.css"></head>
+<body>
+  <main>
+    <div class="eyebrow">QA TEST STEPS</div>
+    <h1>Ekran videosu</h1>
+    <p>Kaydı başlatınca Chrome paylaşım penceresinde alanı seçtiğin test sekmesini seç. Teste döndüğünde bu kayıt sekmesini açık tut.</p>
+    <div id="status" role="status" aria-live="polite">Kayıt başlatılmadı.</div>
+    <div class="actions">
+      <button id="start" type="button">● Kaydı başlat</button>
+      <button id="stop" type="button" disabled>■ Kaydı durdur</button>
+      <a id="download" hidden download>Videoyu indir</a>
+    </div>
+    <video id="preview" controls hidden></video>
+    <p class="hint">Kayıt sessizdir. Seçilen alanın doğru kalması için kayıt sırasında test penceresinin boyutunu değiştirme.</p>
+  </main>
+  <script src="../video-store.js"></script>
+  <script src="recorder.js"></script>
+</body>
+</html>

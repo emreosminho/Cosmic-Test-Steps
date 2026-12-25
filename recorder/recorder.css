@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; font: 14px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color: #2a2520; background: #f5f3f1; }
+main { width: min(680px,100%); padding: 30px; border: 1px solid #e8e3df; border-radius: 18px; background: #fff; box-shadow: 0 12px 36px rgba(101,73,54,.1); }
+.eyebrow { color: #c96d3d; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+h1 { margin: 8px 0; font-size: 25px; }
+p { color: #6b5d52; }
+#status { margin: 22px 0 12px; padding: 12px 14px; border: 1px solid #e8e3df; border-radius: 10px; background: #faf9f8; font-weight: 600; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+button, a { padding: 10px 15px; border: 1px solid #d4ccc4; border-radius: 9px; color: #6b5d52; background: #fff; font: 600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; cursor: pointer; text-decoration: none; }
+#start, #download { border-color: #c96d3d; background: #D07E47; color: #fff; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, a:focus-visible { outline: 2px solid #D07E47; outline-offset: 3px; }
+video { display: block; width: 100%; max-height: 420px; margin-top: 18px; border-radius: 10px; background: #2a2520; }
+[hidden] { display: none !important; }
+.hint { margin-bottom: 0; font-size: 12px; }
